@@ -355,19 +355,21 @@ def case_ome_tiff_roundtrip_rgb_u8():
     return _write_single(rgb_u8())
 
 
-def case_ome_tiff_resolution_tags():
-    """XResolution, YResolution (as rationals) and ResolutionUnit of the single-plane writer."""
+def case_ome_tiff_resolution():
+    """Pixels per centimeter in X and Y, and the ResolutionUnit, of the single-plane writer.
+
+    Compared as a ratio, not as the stored rational: tifffile 2026.1.28 writes 1/0.325 um as
+    4294967295/139586 and tifffile 2026.3.3 as 400000/13, which differ by 3.1e-6 relative.
+    """
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "plane.ome.tif"
         ome_tiff_writer(str(path), 0.325, gray_u16())
         with tifffile.TiffFile(path) as tif:
             tags = tif.pages[0].tags
-            values = [
-                *tags["XResolution"].value,
-                *tags["YResolution"].value,
-                int(tags["ResolutionUnit"].value),
-            ]
-    return np.asarray(values, dtype=np.int64)
+            x_num, x_den = tags["XResolution"].value
+            y_num, y_den = tags["YResolution"].value
+            unit = int(tags["ResolutionUnit"].value)
+    return np.asarray([x_num / x_den, y_num / y_den, unit], dtype=np.float64)
 
 
 def case_stack_writer_roundtrip_tzc():
@@ -488,7 +490,13 @@ RULES = {
     "detect_focus_plane": {"kind": "tolerance", "atol": 1e-9, "rtol": 1e-12, "reason": _SUM_ORDER},
     "ome_tiff_roundtrip_gray_u16": {"kind": "exact"},
     "ome_tiff_roundtrip_rgb_u8": {"kind": "exact"},
-    "ome_tiff_resolution_tags": {"kind": "exact"},
+    "ome_tiff_resolution": {
+        "kind": "tolerance",
+        "atol": 0.0,
+        "rtol": 1e-5,
+        "reason": "tifffile approximates 1/pixel_size by a rational whose choice changed between versions: 2026.1.28 "
+        "wrote 4294967295/139586 and 2026.3.3 wrote 400000/13 for 0.325 um, 3.1e-6 apart (CI run of 2026-11-26)",
+    },
     "stack_writer_roundtrip_tzc": {"kind": "exact"},
 }
 
@@ -501,7 +509,7 @@ LABELS = {
     "validity_total_gradient_energy": ["valid", "gradient_energy"],
     "validity_chroma_deviation": ["valid", "chroma_fraction", "median_chroma", "usable_fraction"],
     "detect_focus_plane": ["z", "n_blocks", "dispersion", "n_live"],
-    "ome_tiff_resolution_tags": ["x_num", "x_den", "y_num", "y_den", "unit"],
+    "ome_tiff_resolution": ["x_px_per_cm", "y_px_per_cm", "unit"],
 }
 
 

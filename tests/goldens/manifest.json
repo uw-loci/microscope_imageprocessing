@@ -11,7 +11,7 @@
     "b",
     "fraction"
    ],
-   "seconds": 0.192485,
+   "seconds": 0.201662,
    "sha256": "1b62c28b14fb093bfcdab14f396defade1cc7cdc6f68c1e591de7cdbae4b99f0",
    "shape": [
     4
@@ -26,7 +26,7 @@
    },
    "dtype": "float32",
    "labels": null,
-   "seconds": 0.00269,
+   "seconds": 0.002715,
    "sha256": "91c56183eb75cd1285b48d62d0d7f0f19f45855334fc414e09f6db658cf51b7c",
    "shape": [
     9,
@@ -40,7 +40,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000734,
+   "seconds": 0.000755,
    "sha256": "6af6bf170529aecb01cada026c64f3c53ba3e3fcd5721d4b6e222e68e4320cac",
    "shape": [
     48,
@@ -68,7 +68,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000733,
+   "seconds": 0.000801,
    "sha256": "566c7bd5923fd0ba215fec13cbe398a85b2c4ec7df311b339bbb5d2d55eb598b",
    "shape": [
     48,
@@ -82,7 +82,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000648,
+   "seconds": 0.000651,
    "sha256": "454f3b86b8d333e0a108615ff6e9210831127bcd409146c7148641611c808a5c",
    "shape": [
     48,
@@ -96,7 +96,7 @@
    },
    "dtype": "uint8",
    "labels": null,
-   "seconds": 0.000707,
+   "seconds": 0.000663,
    "sha256": "c64cfddb3edfa14ae8f524b65634cbf73597ba11286fac7ad33e8ad632c01569",
    "shape": [
     48,
@@ -118,7 +118,7 @@
     "dispersion",
     "n_live"
    ],
-   "seconds": 0.002835,
+   "seconds": 0.002979,
    "sha256": "b418bd826986edee706ee11f7186198a3d32c054891e60a3a1da2d4ebf66690c",
    "shape": [
     4
@@ -130,7 +130,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.002369,
+   "seconds": 0.002263,
    "sha256": "6911779d76a6b625a529e6a099a15e9422f0cb3c67d9eb2b60b98b773de37411",
    "shape": [
     48,
@@ -144,7 +144,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.001621,
+   "seconds": 0.001692,
    "sha256": "e06181961044c90078ff7b2b417902fdb1a1fec246b09d4fd3159189b864b7db",
    "shape": [
     48,
@@ -157,7 +157,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.001355,
+   "seconds": 0.001343,
    "sha256": "0e9c55aba56c90099969c92e06c1dc71cda69ad7b06ae86393c99ad366af01cf",
    "shape": [
     48,
@@ -170,7 +170,7 @@
    },
    "dtype": "uint8",
    "labels": null,
-   "seconds": 0.001586,
+   "seconds": 0.001624,
    "sha256": "895d09c488446d0cb4b86c04eb8138a7f3814ce2c72a6a2d4d4bbdc82fb0a60d",
    "shape": [
     48,
@@ -183,7 +183,7 @@
    },
    "dtype": "uint8",
    "labels": null,
-   "seconds": 0.001235,
+   "seconds": 0.001148,
    "sha256": "a2c216d9d61fcdf1be7e517598859820437e883e11dd280656de82f1a89aa7d0",
    "shape": [
     48,
@@ -197,7 +197,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000869,
+   "seconds": 0.000838,
    "sha256": "34d315147f95be7cd3bd8619fccaeee126c9bb30a576813149d449bea044842f",
    "shape": [
     48,
@@ -210,7 +210,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.007021,
+   "seconds": 0.007066,
    "sha256": "60ea05f8836b93d519473e44cfc4dabf6c6fe1999f34674dd4a9ca62f09b3daa",
    "shape": []
   },
@@ -223,7 +223,7 @@
    },
    "dtype": "float32",
    "labels": null,
-   "seconds": 0.020049,
+   "seconds": 0.055813,
    "sha256": "c5cdeee9c4b863240b3fadd08810d0381d0b26a4160e268e5ddc9e87e7644873",
    "shape": [
     32,
@@ -236,7 +236,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.001042,
+   "seconds": 0.001115,
    "sha256": "14080868a04f32bac93dfc7f029bf2361aeac6be3dbe13cb94986dcdecd47877",
    "shape": [
     48,
@@ -249,7 +249,7 @@
    },
    "dtype": "int64",
    "labels": null,
-   "seconds": 0.000968,
+   "seconds": 0.000886,
    "sha256": "a01d9bb28d8cad54c27175caca6d3fe244274ee13430c828148cef8f32b22766",
    "shape": []
   },
@@ -259,7 +259,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000987,
+   "seconds": 0.001029,
    "sha256": "76f95c82a84bd4b04db67a8aaeda3a49a2f0c7e3fc8f8d1d8889e4a6653dc9ec",
    "shape": [
     48,
@@ -286,7 +286,7 @@
     "hybrid_sharpness_metric",
     "none"
    ],
-   "seconds": 0.116528,
+   "seconds": 0.118133,
    "sha256": "1e7126e31e468ba5a6d49e4455122f5d672066b8ca892d17413982af4134baa9",
    "shape": [
     10
@@ -312,28 +312,29 @@
     "hybrid_sharpness_metric",
     "none"
    ],
-   "seconds": 0.003162,
+   "seconds": 0.003177,
    "sha256": "6e289262e895e4665d8ed01fdfc3cf9153b362e228a4c81dc8d269c04ec498cb",
    "shape": [
     10
    ]
   },
-  "ome_tiff_resolution_tags": {
+  "ome_tiff_resolution": {
    "comparison": {
-    "kind": "exact"
+    "atol": 0.0,
+    "kind": "tolerance",
+    "reason": "tifffile approximates 1/pixel_size by a rational whose choice changed between versions: 2026.1.28 wrote 4294967295/139586 and 2026.3.3 wrote 400000/13 for 0.325 um, 3.1e-6 apart (CI run of 2026-11-26)",
+    "rtol": 1e-05
    },
-   "dtype": "int64",
+   "dtype": "float64",
    "labels": [
-    "x_num",
-    "x_den",
-    "y_num",
-    "y_den",
+    "x_px_per_cm",
+    "y_px_per_cm",
     "unit"
    ],
-   "seconds": 0.003951,
-   "sha256": "d7d3a80c8a43afaff57e66de1d6aa93fdd85886feededda02fd36ca02a48c9d5",
+   "seconds": 0.00416,
+   "sha256": "a8f419e657b10bd1dcc3718f969e75c881585875db5d8647fdad414a3034c610",
    "shape": [
-    5
+    3
    ]
   },
   "ome_tiff_roundtrip_gray_u16": {
@@ -342,7 +343,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.001613,
+   "seconds": 0.001666,
    "sha256": "3022d3395eabc765b04960e8ccdae6c80b457b8298641052219a5e4ae365e4a7",
    "shape": [
     48,
@@ -355,7 +356,7 @@
    },
    "dtype": "uint8",
    "labels": null,
-   "seconds": 0.001863,
+   "seconds": 0.00173,
    "sha256": "6179272aecd8d61d9538bf8a7b28fa36adf02c707b5cc537bb3f2c7a4a668d62",
    "shape": [
     48,
@@ -369,7 +370,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000939,
+   "seconds": 0.000874,
    "sha256": "7f25fb0d83644b52820c5be020fbc1634ff7fd63a90919859c86eae5791b29ac",
    "shape": [
     48,
@@ -382,7 +383,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.001144,
+   "seconds": 0.000923,
    "sha256": "3fb90decc9d5f026693c66a76249e055c3c6c9197a7cbe99da2499b8310f2572",
    "shape": [
     48,
@@ -395,7 +396,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.000831,
+   "seconds": 0.000832,
    "sha256": "d96baabc70a5a067c3b0bde0a2f5d4c9ed699450da26d0920f2f88ab9f49332e",
    "shape": [
     48,
@@ -408,7 +409,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.001013,
+   "seconds": 0.00104,
    "sha256": "48922de1ba8b126bae0293d5598dbe853f6fabe9ae572550359faeabf76d48c1",
    "shape": [
     48,
@@ -437,7 +438,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000701,
+   "seconds": 0.00075,
    "sha256": "18bd3ac025bffe25128d57b3d46de9b1c132dc985f9c7f6f38d920e3a75fcbb4",
    "shape": [
     48,
@@ -453,7 +454,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000656,
+   "seconds": 0.000642,
    "sha256": "d7a19600fd6be5b2310fca850af4415770fe5ae7f105073402fc39f51de866f2",
    "shape": [
     48,
@@ -469,7 +470,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000681,
+   "seconds": 0.000646,
    "sha256": "81393b3483ad32322d65a8b639c5e7207331c9088c1943120f189bcd2b15216f",
    "shape": [
     48,
@@ -482,7 +483,7 @@
    },
    "dtype": "uint16",
    "labels": null,
-   "seconds": 0.003252,
+   "seconds": 0.003514,
    "sha256": "09ac87398e1c55425196575761b2f76a1ba2e32417f603669675d787bf471f57",
    "shape": [
     2,
@@ -498,7 +499,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000931,
+   "seconds": 0.000916,
    "sha256": "91e499e19ca53137c0a0705ccab723392b249098d4b39cda0faf0e352ab991b1",
    "shape": [
     48,
@@ -511,7 +512,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000825,
+   "seconds": 0.000919,
    "sha256": "91e499e19ca53137c0a0705ccab723392b249098d4b39cda0faf0e352ab991b1",
    "shape": [
     48,
@@ -524,7 +525,7 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000796,
+   "seconds": 0.000839,
    "sha256": "f6d6df9702646a3c021ea12343703febb48bdb0aeeef3aa81fe7c192c0c33916",
    "shape": [
     48,
@@ -546,7 +547,7 @@
     "bg_sigma",
     "p99"
    ],
-   "seconds": 0.000934,
+   "seconds": 0.000929,
    "sha256": "60f56ab7e448446e9bd0c48be47e318888604cf76ed8b8e5b6c7b893957b77a2",
    "shape": [
     5
@@ -566,7 +567,7 @@
     "median_chroma",
     "usable_fraction"
    ],
-   "seconds": 0.00117,
+   "seconds": 0.001187,
    "sha256": "56376abe48401567d7c31064ad9e8b737f5697a825832dedf51755f314a03f02",
    "shape": [
     4
@@ -586,7 +587,7 @@
     "area",
     "avg_brightness"
    ],
-   "seconds": 0.000941,
+   "seconds": 0.000981,
    "sha256": "0879774aea82d6edcfd91d129152f513eac0f414a3fa2ce0f1a54dcacc3b41c8",
    "shape": [
     4
@@ -604,7 +605,7 @@
     "valid",
     "gradient_energy"
    ],
-   "seconds": 0.000671,
+   "seconds": 0.00059,
    "sha256": "d9b2621c75dac7d28057d90d3a3c0ce274acce31d85a07145b9a91c75d633849",
    "shape": [
     2
@@ -616,25 +617,25 @@
    },
    "dtype": "float64",
    "labels": null,
-   "seconds": 0.000288,
+   "seconds": 0.00034,
    "sha256": "6eda59cc5064e76df801a0e6cd7e622df5a6923bd293fbdf4d89977443804649",
    "shape": [
     9
    ]
   }
  },
- "created": "2026-11-26T21:55:00+00:00",
+ "created": "2026-11-26T22:09:31+00:00",
  "git_dirty": false,
- "git_head": "90eb71d79a35e5bd8c288b8853f28674997cd9ab",
- "git_ref": "v0.5.0",
- "goldens_sha256": "688a5a3f9b1f8362372f711e9e93db4daaa66e6321a4fbdefc61d5fe848e1b73",
- "label": "microscope_imageprocessing goldens at v0.5.0: first recording from v0.5.0 (90eb71d): the goldens of the released code",
+ "git_head": "2409abdccae792fc69af5cd855abb06cb911b3d1",
+ "git_ref": "v0.5.0-1-g2409abd-dirty",
+ "goldens_sha256": "6ba63d1dee4f24b6e9b4c962ada7cc56ed06eb78e16350c2513a906d9c0fbd8f",
+ "label": "microscope_imageprocessing goldens at v0.5.0-1-g2409abd-dirty: ome_tiff_resolution compared as pixels per cm with rtol 1e-5: tifffile 2026.3.3 (CI) writes 400000/13 where 2026.1.28 wrote 4294967295/139586; every other case re-recorded from the same v0.5.0 code, sha256 unchanged",
  "library_version": "0.3.0",
  "numpy": "2.3.5",
  "oracle": "verify-by-oracle oracle.py capture, packed by tests/goldens/refresh.py",
  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
  "python": "3.12.3",
- "reason": "first recording from v0.5.0 (90eb71d): the goldens of the released code",
+ "reason": "ome_tiff_resolution compared as pixels per cm with rtol 1e-5: tifffile 2026.3.3 (CI) writes 400000/13 where 2026.1.28 wrote 4294967295/139586; every other case re-recorded from the same v0.5.0 code, sha256 unchanged",
  "seed": 20261126,
  "versions": {
   "cv2": "5.0.0",
