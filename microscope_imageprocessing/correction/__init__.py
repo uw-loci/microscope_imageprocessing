@@ -1,6 +1,14 @@
 """Background and flat-field correction utilities."""
 
 from microscope_imageprocessing.correction.background import BackgroundCorrectionUtils
+from microscope_imageprocessing.correction.consensus import (
+    ConsensusResult,
+    clip_offsets,
+    consensus_background,
+    find_outliers,
+    grid_offsets,
+    scale_to_exposure,
+)
 from microscope_imageprocessing.correction.flatfield import (
     MIN_IMAGES_FOR_FIT,
     FlatfieldProfile,
@@ -12,6 +20,12 @@ from microscope_imageprocessing.correction.flatfield import (
 
 __all__ = [
     "BackgroundCorrectionUtils",
+    "ConsensusResult",
+    "clip_offsets",
+    "consensus_background",
+    "find_outliers",
+    "grid_offsets",
+    "scale_to_exposure",
     "FlatfieldProfile",
     "MIN_IMAGES_FOR_FIT",
     "estimate_offset",

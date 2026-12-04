@@ -94,6 +94,20 @@ From the command line: `python -m microscope_imageprocessing.correction.flatfiel
   correction.
 - Confluent tissue has no empty field to read the offset from; pass a measured `offset=` (`--offset` on the command line). A fit reaching below 0.1 of the mean is refused, because the usual cause is an offset read from tissue, and a profile at or below zero anywhere cannot be built or loaded.
 
+### Consensus Background (several positions)
+
+A background taken at one spot on a dirty slide carries that spot's dust or fibers into every tile it corrects. Take the same background at several nearby positions and combine them: debris on the slide sits somewhere else in each frame and drops out of the per-pixel median, while dust on the optics or the sensor is in every frame (and every tile), so it stays.
+
+```python
+from microscope_imageprocessing.correction import consensus_background, find_outliers
+
+result = consensus_background(frames)          # frames: same-shape arrays, one per position
+bad = find_outliers(result.deviations)         # positions that landed on tissue or the label
+background = result.image                      # same dtype as the frames
+```
+
+`grid_offsets(n, spacing_um)` gives the stage offsets for 5 (the spot and its four neighbors) or 9 (a 3 x 3 grid) positions, `clip_offsets` keeps those inside the stage limits, and `scale_to_exposure` brings a frame taken at a slightly different exposure to the reference one. Not to be confused with the BaSiC profiles above, which fit the shading from acquired tiles when there is no empty-field image at all.
+
 ### Background Correction
 
 ```python
@@ -222,6 +236,7 @@ metric = resolve_sharpness_map("tenengrad")
 - `fit_profile`, `FlatfieldProfile` - Flat-field profiles fitted from the tiles themselves (BaSiC), for detectors with no usable background image
 - `read_tile_planes(folder, channel=None)` - Read raw single-channel planes for a fit from QPSC or MicroManager tile folders
 - `load_profile_set(folder, channels=())` - Read the profiles chosen for an acquisition, keyed by channel id (`None` for the one covering every image)
+- `consensus_background(frames, method="median")`, `find_outliers(deviations)`, `grid_offsets(n, spacing_um)`, `clip_offsets(offsets, start_xy, limits)`, `scale_to_exposure(frame, exposure_ms, reference_ms, offset)` - One background from frames taken at several positions
 - `estimate_offset(images)` - Detector offset from the darkest images (used by `fit_profile` when no `offset=` is given)
 
 ### `microscope_imageprocessing.io` - Image I/O
