@@ -361,12 +361,28 @@ class BackgroundCorrectionUtils:
             image: Image to correct
             background: Background image
             scaling_factor: Pre-calculated scaling factor
-            method: Correction method ('divide' or 'subtract')
+            method: Correction method. Only 'divide' is available.
             epsilon: Small value to prevent division by zero (default: 0.1)
 
         Returns:
             Corrected image
+
+        Raises:
+            ValueError: method is 'subtract' (no formula is implemented for it) or unknown.
         """
+        if method == "subtract":
+            message = (
+                "Background correction method 'subtract' is not available: no subtraction "
+                "formula is implemented, so the image would be returned uncorrected. "
+                "Set the method to 'divide' or turn background correction off."
+            )
+            logger.error(message)
+            raise ValueError(message)
+        if method != "divide":
+            raise ValueError(
+                f"Unknown background correction method {method!r}; the only method is 'divide'."
+            )
+
         # Ensure float precision for calculations
         img_float = image.astype(np.float32)
         bg_float = background.astype(np.float32)
@@ -420,19 +436,9 @@ class BackgroundCorrectionUtils:
                 # minimal effect. Note: bright/uncrossed angles (e.g. 90deg)
                 # naturally have low variation (typically 3-5%) and this is
                 # expected -- the previous 5% threshold produced false positives.
-                import logging
-
-                logger = logging.getLogger(__name__)
                 logger.warning(
                     f"Background image has low variation (std/mean = {bg_variation:.3f}) - may not correct illumination properly"
                 )
-
-        elif method == "subtract":
-            # For subtraction, we need a different approach
-            # Scale the background to match the image intensity range
-            bg_scaled = bg_float * scaling_factor
-            corrected = img_float - (bg_float - bg_scaled)
-            corrected = np.maximum(corrected, 0)  # No negative values
 
         # Final clipping to valid range
         if image.dtype == np.uint8:

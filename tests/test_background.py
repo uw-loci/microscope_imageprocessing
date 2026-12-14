@@ -1,6 +1,7 @@
 """Tests for background and flat-field correction."""
 
 import numpy as np
+import pytest
 from microscope_imageprocessing.correction.background import BackgroundCorrectionUtils
 
 
@@ -24,12 +25,26 @@ class TestBackgroundCorrection:
         # Uniform background correction on vignette should reduce variation
         assert corrected_std <= raw_std * 1.1  # Allow small tolerance
 
-    def test_subtract_method(self, rgb_image_uint8, flat_background_uint8):
-        corrected = BackgroundCorrectionUtils.apply_flat_field_correction(
-            rgb_image_uint8, flat_background_uint8, scaling_factor=1.0, method="subtract"
-        )
-        assert corrected.dtype == np.uint8
-        assert corrected.min() >= 0
+    def test_subtract_method_refuses_instead_of_returning_the_input(self, caplog):
+        """method='subtract' has no agreed formula: it raises and logs at ERROR."""
+        yy, xx = np.mgrid[0:32, 0:32]
+        background = (300 + 4 * xx + 2 * yy).astype(np.uint16)
+        image = (background + 700).astype(np.uint16)
+        with (
+            caplog.at_level("ERROR"),
+            pytest.raises(ValueError, match="'subtract' is not available"),
+        ):
+            BackgroundCorrectionUtils.apply_flat_field_correction(
+                image, background, scaling_factor=1.0, method="subtract"
+            )
+        assert any(r.levelname == "ERROR" and "subtract" in r.getMessage() for r in caplog.records)
+
+    def test_unknown_method_names_the_method(self):
+        image = np.full((4, 4), 1000, np.uint16)
+        with pytest.raises(ValueError, match="'median'"):
+            BackgroundCorrectionUtils.apply_flat_field_correction(
+                image, image.copy(), scaling_factor=1.0, method="median"
+            )
 
     def test_scaling_factor_applied(self, rgb_image_uint8, flat_background_uint8):
         c1 = BackgroundCorrectionUtils.apply_flat_field_correction(

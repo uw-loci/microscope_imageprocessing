@@ -174,12 +174,6 @@ def case_flatfield_divide_u16():
     )
 
 
-def case_flatfield_subtract_u16():
-    return BackgroundCorrectionUtils.apply_flat_field_correction(
-        gray_u16(), background_u16(), 0.9, "subtract"
-    )
-
-
 def case_flatfield_divide_rgb_u8_chw_background():
     return BackgroundCorrectionUtils.apply_flat_field_correction(
         rgb_u8(), background_rgb_chw_u8(), 1.0, "divide"
@@ -412,7 +406,6 @@ RULES = {
     "debayer_bggr_u16": {"kind": "exact"},
     "debayer_rggb_u8": {"kind": "exact"},
     "flatfield_divide_u16": {"kind": "exact"},
-    "flatfield_subtract_u16": {"kind": "exact"},
     "flatfield_divide_rgb_u8_chw_background": {"kind": "exact"},
     "background_color_from_mode": {"kind": "exact"},
     "flatfield_fit_profile": {

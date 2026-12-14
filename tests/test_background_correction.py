@@ -82,21 +82,6 @@ class TestApplyFlatFieldCorrection:
         assert np.all(corrected >= 0)
         assert np.all(corrected <= 65535)  # uint16 max
 
-    def test_subtract_method_basic(self, synthetic_raw_image, synthetic_background_image):
-        """Test basic subtract method for background correction."""
-        corrected = BackgroundCorrectionUtils.apply_flat_field_correction(
-            synthetic_raw_image,
-            synthetic_background_image,
-            method="subtract",
-            scaling_factor=1.0,
-        )
-
-        assert corrected.shape == synthetic_raw_image.shape
-        assert corrected.dtype == synthetic_raw_image.dtype
-
-        # Should not have negative values (clipped to 0)
-        assert np.all(corrected >= 0)
-
     def test_divide_removes_vignetting(self, synthetic_raw_image, synthetic_background_image):
         """Test that divide method reduces vignetting effect."""
         # Apply correction
@@ -215,15 +200,6 @@ class TestApplyFlatFieldCorrectionEdgeCases:
 
         # Should be close to scaling_factor * mean
         assert np.std(corrected_divide) < np.std(image)
-
-        # Subtract method with identical images and scaling_factor=1.0 returns original
-        # Formula: img - (bg - bg*scale) = img - (bg - bg*1.0) = img - 0 = img
-        corrected_subtract = BackgroundCorrectionUtils.apply_flat_field_correction(
-            image, image.copy(), method="subtract", scaling_factor=1.0
-        )
-
-        # Should return approximately the same image
-        assert np.allclose(corrected_subtract, image, rtol=0.01)
 
     def test_background_brighter_than_raw(self):
         """Test when background is brighter than raw (normal case)."""
