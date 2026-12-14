@@ -343,3 +343,38 @@ class TestConstructorValidation:
                 w.write_frame(_frame(3, 3, 1, np.uint8), t=0, z=0, c=0)
         finally:
             w.close()
+
+
+# ---------------------------------------------------------------------------
+# Unknown pixel size
+# ---------------------------------------------------------------------------
+class TestUnknownPixelSize:
+    """pixel_size_um=None writes the file with no physical pixel size at all."""
+
+    def test_no_physical_size_and_no_resolution_tags(self, tmp_path):
+        out = tmp_path / "unknown.ome.tiff"
+        with StackWriter(
+            out,
+            size_t=1,
+            size_z=2,
+            size_c=1,
+            size_y=8,
+            size_x=8,
+            dtype=np.uint16,
+            pixel_size_um=None,
+            z_step_um=1.5,
+            channel_names=["BF"],
+            granularity="single",
+        ) as w:
+            w.write_frame(_frame(8, 8, 7), t=0, z=0, c=0)
+            w.write_frame(_frame(8, 8, 9), t=0, z=1, c=0)
+
+        xml = _ome_xml_from_file(out)
+        assert "PhysicalSizeX" not in xml
+        assert "PhysicalSizeY" not in xml
+        assert 'PhysicalSizeZ="1.5"' in xml
+        with tifffile.TiffFile(str(out)) as tif:
+            assert len(tif.pages) == 2
+            # tifffile writes 1/1 with unit NONE (1) when no resolution is given.
+            assert tif.pages[0].tags["ResolutionUnit"].value == 1
+            np.testing.assert_array_equal(tif.pages[1].asarray(), _frame(8, 8, 9))

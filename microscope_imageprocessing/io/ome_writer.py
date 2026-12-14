@@ -90,7 +90,7 @@ class StackWriter:
         size_y: int,
         size_x: int,
         dtype: np.dtype,
-        pixel_size_um: float,
+        pixel_size_um: Optional[float],
         z_step_um: Optional[float] = None,
         time_increment_s: Optional[float] = None,
         channel_names: Sequence[str],
@@ -126,7 +126,7 @@ class StackWriter:
         self.size_y = int(size_y)
         self.size_x = int(size_x)
         self.dtype = np.dtype(dtype)
-        self.pixel_size_um = float(pixel_size_um)
+        self.pixel_size_um = float(pixel_size_um) if pixel_size_um is not None else None
         self.z_step_um = float(z_step_um) if z_step_um is not None else None
         self.time_increment_s = float(time_increment_s) if time_increment_s is not None else None
         self.channel_names: List[str] = list(channel_names)
@@ -486,12 +486,13 @@ class StackWriter:
                         write_opts: Dict[str, Any] = {
                             "photometric": photometric,
                             "contiguous": False,
-                            "resolution": (
-                                1e4 / self.pixel_size_um,
-                                1e4 / self.pixel_size_um,
-                            ),
-                            "resolutionunit": "CENTIMETER",
                         }
+                        if self.pixel_size_um is not None:
+                            write_opts["resolution"] = (
+                                1e4 / self.pixel_size_um,
+                                1e4 / self.pixel_size_um,
+                            )
+                            write_opts["resolutionunit"] = "CENTIMETER"
                         if self.compression is not None:
                             write_opts["compression"] = self.compression
                         if ifd_idx == 0:
@@ -535,7 +536,10 @@ class StackWriter:
         (the ome_tiff_writer wrapper from writer.py). Keeps byte layout stable
         for existing 2D callers.
         """
-        options: Dict[str, Any] = {"resolutionunit": "CENTIMETER"}
+        options: Dict[str, Any] = {}
+        if self.pixel_size_um is not None:
+            options["resolution"] = (1e4 / self.pixel_size_um, 1e4 / self.pixel_size_um)
+            options["resolutionunit"] = "CENTIMETER"
         if self.photometric is not None:
             options["photometric"] = self.photometric
         if self.compression is not None:
@@ -559,10 +563,6 @@ class StackWriter:
                         tif.write(
                             frame.astype(self.dtype, copy=False),
                             contiguous=False,
-                            resolution=(
-                                1e4 / self.pixel_size_um,
-                                1e4 / self.pixel_size_um,
-                            ),
                             **per_plane_opts,
                         )
                         plane_idx += 1
@@ -620,11 +620,12 @@ class StackWriter:
             "SizeZ": str(eff_z),
             "SizeC": str(pix_size_c),
             "SizeT": str(pix_size_t),
-            "PhysicalSizeX": str(self.pixel_size_um),
-            "PhysicalSizeY": str(self.pixel_size_um),
-            "PhysicalSizeXUnit": "um",
-            "PhysicalSizeYUnit": "um",
         }
+        if self.pixel_size_um is not None:
+            pixels_attrs["PhysicalSizeX"] = str(self.pixel_size_um)
+            pixels_attrs["PhysicalSizeY"] = str(self.pixel_size_um)
+            pixels_attrs["PhysicalSizeXUnit"] = "um"
+            pixels_attrs["PhysicalSizeYUnit"] = "um"
         if self.z_step_um is not None and eff_z > 1:
             pixels_attrs["PhysicalSizeZ"] = str(self.z_step_um)
             pixels_attrs["PhysicalSizeZUnit"] = "um"
