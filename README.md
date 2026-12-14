@@ -241,7 +241,7 @@ metric = resolve_sharpness_map("tenengrad")
 
 ### `microscope_imageprocessing.io` - Image I/O
 - `ome_tiff_writer()` - Write OME-TIFF files with pixel size and resolution metadata
-- `StackWriter` - Lower-level OME-TIFF writer for frame-by-frame output. Supports optional `map_annotations` dict for embedding arbitrary key/value metadata (emitted as OME MapAnnotations)
+- `StackWriter` - Lower-level OME-TIFF writer for frame-by-frame output. Supports optional `map_annotations` dict for embedding arbitrary key/value metadata (emitted as OME MapAnnotations). Pass `pixel_size_um=None` when the scale is unknown: the file then has no physical pixel size and no resolution tags, rather than a made-up value
 - **Channel Resampling Policies** - Declare how channels may be combined (averaged) by downstream processing:
   - `channel_handling(policy, reason=None, period=None)` - Build annotation entries declaring channel resampling rules; merge result into `map_annotations`. For angular policies (`RESAMPLE_ANGULAR_180`, `RESAMPLE_ANGULAR_360`), `period` is required: the stored count value spanning one full cycle (e.g., 18000 for counts 0..18000 spanning 0..180 degrees).
   - `resample_policy(annotations)` - Query the declared policy (defaults to `RESAMPLE_LINEAR` when absent)
