@@ -116,9 +116,28 @@ from microscope_imageprocessing import BackgroundCorrectionUtils
 # Estimate background color from histogram mode
 bg_color, confidence = BackgroundCorrectionUtils.calculate_background_color_from_mode(image)
 
-# Apply flat-field correction
-corrected = BackgroundCorrectionUtils.apply_flatfield(raw_image, background_image)
+# Apply flat-field correction with a background (empty-field) image
+corrected = BackgroundCorrectionUtils.apply_flat_field_correction(
+    raw_image, background_image, scaling_factor=1.0, method="divide"
+)
 ```
+
+`divide` is the only method (`BACKGROUND_CORRECTION_METHODS`); any other name raises `ValueError`
+listing the valid ones. It computes `raw * mean(background) / background`, clipped to the range of
+the input type: the image is divided by the empty-field image and keeps its overall brightness.
+
+The usual full correction is `(raw - dark) / (flat - dark)` (Model 2014 for fluorescence; Marty 2007
+for brightfield, where the image is divided by the blank field, not reduced by it). `divide` is the
+flat half and takes no dark term. The dark half is in the flat-field profiles above, which apply
+`(raw - offset) / flatfield + offset`. A method named `subtract` existed until December 2026; it
+subtracted nothing and was removed, since subtracting a lit background frame is neither half.
+`microscope_command_server` refuses that name before an acquisition starts, so update the two
+packages together.
+
+- Model MA (2014). Intensity calibration and flat-field correction for fluorescence microscopes.
+  *Current Protocols in Cytometry* 68. doi:10.1002/0471142956.cy1014s68
+- Marty GD (2007). Blank-field correction for achieving a uniform white background in brightfield
+  digital photomicrographs. *BioTechniques* 42(6):716-720. doi:10.2144/000112488
 
 ### OME-TIFF Writing
 

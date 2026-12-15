@@ -1,6 +1,9 @@
 """Background and flat-field correction utilities."""
 
-from microscope_imageprocessing.correction.background import BackgroundCorrectionUtils
+from microscope_imageprocessing.correction.background import (
+    BACKGROUND_CORRECTION_METHODS,
+    BackgroundCorrectionUtils,
+)
 from microscope_imageprocessing.correction.consensus import (
     ConsensusResult,
     clip_offsets,
@@ -19,6 +22,7 @@ from microscope_imageprocessing.correction.flatfield import (
 )
 
 __all__ = [
+    "BACKGROUND_CORRECTION_METHODS",
     "BackgroundCorrectionUtils",
     "ConsensusResult",
     "clip_offsets",

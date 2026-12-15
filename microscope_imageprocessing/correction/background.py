@@ -13,6 +13,9 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+# Method names apply_flat_field_correction accepts. 'divide' is image * mean(background) / background.
+BACKGROUND_CORRECTION_METHODS = ("divide",)
+
 
 class BackgroundCorrectionUtils:
     """Utilities for background and flat-field correction with modality support."""
@@ -361,26 +364,19 @@ class BackgroundCorrectionUtils:
             image: Image to correct
             background: Background image
             scaling_factor: Pre-calculated scaling factor
-            method: Correction method. Only 'divide' is available.
+            method: Correction method, one of BACKGROUND_CORRECTION_METHODS.
             epsilon: Small value to prevent division by zero (default: 0.1)
 
         Returns:
             Corrected image
 
         Raises:
-            ValueError: method is 'subtract' (no formula is implemented for it) or unknown.
+            ValueError: method is not in BACKGROUND_CORRECTION_METHODS.
         """
-        if method == "subtract":
-            message = (
-                "Background correction method 'subtract' is not available: no subtraction "
-                "formula is implemented, so the image would be returned uncorrected. "
-                "Set the method to 'divide' or turn background correction off."
-            )
-            logger.error(message)
-            raise ValueError(message)
-        if method != "divide":
+        if method not in BACKGROUND_CORRECTION_METHODS:
+            valid = ", ".join(repr(m) for m in BACKGROUND_CORRECTION_METHODS)
             raise ValueError(
-                f"Unknown background correction method {method!r}; the only method is 'divide'."
+                f"Unknown background correction method {method!r}; valid methods: {valid}."
             )
 
         # Ensure float precision for calculations

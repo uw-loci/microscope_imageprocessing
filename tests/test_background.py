@@ -25,26 +25,23 @@ class TestBackgroundCorrection:
         # Uniform background correction on vignette should reduce variation
         assert corrected_std <= raw_std * 1.1  # Allow small tolerance
 
-    def test_subtract_method_refuses_instead_of_returning_the_input(self, caplog):
-        """method='subtract' has no agreed formula: it raises and logs at ERROR."""
-        yy, xx = np.mgrid[0:32, 0:32]
-        background = (300 + 4 * xx + 2 * yy).astype(np.uint16)
-        image = (background + 700).astype(np.uint16)
-        with (
-            caplog.at_level("ERROR"),
-            pytest.raises(ValueError, match="'subtract' is not available"),
-        ):
-            BackgroundCorrectionUtils.apply_flat_field_correction(
-                image, background, scaling_factor=1.0, method="subtract"
-            )
-        assert any(r.levelname == "ERROR" and "subtract" in r.getMessage() for r in caplog.records)
-
-    def test_unknown_method_names_the_method(self):
+    @pytest.mark.parametrize("method", ["subtract", "median", "none", ""])
+    def test_a_method_that_is_not_listed_is_rejected_with_the_valid_ones(self, method):
+        """'subtract' was removed: it is rejected like any other unknown name."""
         image = np.full((4, 4), 1000, np.uint16)
-        with pytest.raises(ValueError, match="'median'"):
+        with pytest.raises(ValueError) as error:
             BackgroundCorrectionUtils.apply_flat_field_correction(
-                image, image.copy(), scaling_factor=1.0, method="median"
+                image, image.copy(), scaling_factor=1.0, method=method
             )
+        message = str(error.value)
+        assert repr(method) in message
+        assert "valid methods: 'divide'" in message
+        assert "not available" not in message
+
+    def test_the_valid_methods_are_published(self):
+        from microscope_imageprocessing.correction import BACKGROUND_CORRECTION_METHODS
+
+        assert BACKGROUND_CORRECTION_METHODS == ("divide",)
 
     def test_scaling_factor_applied(self, rgb_image_uint8, flat_background_uint8):
         c1 = BackgroundCorrectionUtils.apply_flat_field_correction(
