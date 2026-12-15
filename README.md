@@ -123,14 +123,15 @@ corrected = BackgroundCorrectionUtils.apply_flat_field_correction(
 ```
 
 `divide` is the only method (`BACKGROUND_CORRECTION_METHODS`); any other name raises `ValueError`
-listing the valid ones. It computes `raw * mean(background) / background`, clipped to the range of
-the input type: the image is divided by the empty-field image and keeps its overall brightness.
+listing the valid ones. It computes `raw * mean(background) / background * scaling_factor`, clipped to
+the range of the input type: the image is divided by the empty-field image and keeps its overall
+brightness.
 
 The usual full correction is `(raw - dark) / (flat - dark)` (Model 2014 for fluorescence; Marty 2007
 for brightfield, where the image is divided by the blank field, not reduced by it). `divide` is the
 flat half and takes no dark term. The dark half is in the flat-field profiles above, which apply
-`(raw - offset) / flatfield + offset`. A method named `subtract` existed until December 2026; it
-subtracted nothing and was removed, since subtracting a lit background frame is neither half.
+`(raw - offset) / flatfield + offset`. An earlier `subtract` method was removed: it returned the image
+unchanged, and subtracting a lit background frame is neither half.
 `microscope_command_server` refuses that name before an acquisition starts, so update the two
 packages together.
 
