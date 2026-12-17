@@ -25,7 +25,7 @@ class TestBackgroundCorrection:
         # Uniform background correction on vignette should reduce variation
         assert corrected_std <= raw_std * 1.1  # Allow small tolerance
 
-    @pytest.mark.parametrize("method", ["subtract", "median", "none", ""])
+    @pytest.mark.parametrize("method", ["subtract", "median", "None", "NONE", ""])
     def test_a_method_that_is_not_listed_is_rejected_with_the_valid_ones(self, method):
         """'subtract' was removed: it is rejected like any other unknown name."""
         image = np.full((4, 4), 1000, np.uint16)
@@ -35,13 +35,33 @@ class TestBackgroundCorrection:
             )
         message = str(error.value)
         assert repr(method) in message
-        assert "valid methods: 'divide'" in message
+        assert "valid methods: 'divide', 'none'" in message
         assert "not available" not in message
 
     def test_the_valid_methods_are_published(self):
         from microscope_imageprocessing.correction import BACKGROUND_CORRECTION_METHODS
 
-        assert BACKGROUND_CORRECTION_METHODS == ("divide",)
+        assert BACKGROUND_CORRECTION_METHODS == ("divide", "none")
+
+    @pytest.mark.parametrize("dtype", [np.uint8, np.uint16])
+    def test_none_returns_the_raw_image(self, dtype):
+        """'none' is the raw tile: same values and type, whatever the background holds."""
+        rng = np.random.default_rng(7)
+        image = rng.integers(0, np.iinfo(dtype).max, (6, 5, 3)).astype(dtype)
+        background = rng.integers(1, np.iinfo(dtype).max, (6, 5, 3)).astype(dtype)
+        raw = image.copy()
+        out = BackgroundCorrectionUtils.apply_flat_field_correction(
+            image, background, scaling_factor=1.7, method="none"
+        )
+        assert out.dtype == dtype
+        np.testing.assert_array_equal(out, raw)
+
+    def test_none_does_not_need_a_matching_background(self):
+        image = np.full((4, 4), 1000, np.uint16)
+        out = BackgroundCorrectionUtils.apply_flat_field_correction(
+            image, np.zeros((2, 2), np.uint16), scaling_factor=1.0, method="none"
+        )
+        np.testing.assert_array_equal(out, image)
 
     def test_scaling_factor_applied(self, rgb_image_uint8, flat_background_uint8):
         c1 = BackgroundCorrectionUtils.apply_flat_field_correction(

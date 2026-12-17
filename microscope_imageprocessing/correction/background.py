@@ -13,8 +13,9 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# Method names apply_flat_field_correction accepts. 'divide' is image * mean(background) / background.
-BACKGROUND_CORRECTION_METHODS = ("divide",)
+# Method names apply_flat_field_correction accepts. 'divide' is image * mean(background) / background;
+# 'none' returns the image unchanged (raw).
+BACKGROUND_CORRECTION_METHODS = ("divide", "none")
 
 
 class BackgroundCorrectionUtils:
@@ -364,7 +365,8 @@ class BackgroundCorrectionUtils:
             image: Image to correct
             background: Background image
             scaling_factor: Pre-calculated scaling factor
-            method: Correction method, one of BACKGROUND_CORRECTION_METHODS.
+            method: Correction method, one of BACKGROUND_CORRECTION_METHODS. 'none' returns
+                image itself, uncorrected; background and scaling_factor are not used.
             epsilon: Small value to prevent division by zero (default: 0.1)
 
         Returns:
@@ -378,6 +380,8 @@ class BackgroundCorrectionUtils:
             raise ValueError(
                 f"Unknown background correction method {method!r}; valid methods: {valid}."
             )
+        if method == "none":
+            return image
 
         # Ensure float precision for calculations
         img_float = image.astype(np.float32)

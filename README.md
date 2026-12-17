@@ -122,8 +122,9 @@ corrected = BackgroundCorrectionUtils.apply_flat_field_correction(
 )
 ```
 
-`divide` is the only method (`BACKGROUND_CORRECTION_METHODS`); any other name raises `ValueError`
-listing the valid ones. It computes `raw * mean(background) / background * scaling_factor`, clipped to
+The methods are `divide` and `none` (`BACKGROUND_CORRECTION_METHODS`); any other name raises
+`ValueError` listing the valid ones. `none` returns the image unchanged, for a run that is meant to
+save raw tiles. `divide` computes `raw * mean(background) / background * scaling_factor`, clipped to
 the range of the input type: the image is divided by the empty-field image and keeps its overall
 brightness.
 
